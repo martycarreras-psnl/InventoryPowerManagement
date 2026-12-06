@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Managed Apps Template: imagine it, ship it, govern it</title>
+<meta name="description" content="A GitHub template for building Microsoft Managed Apps with AI, then taking them from a personal app to dev, test and prod. Choose the path that fits your app." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✨%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Managed Apps Template" />
+<meta property="og:description" content="Imagination in. Governed, enterprise-grade apps out." />
+<script>
+  // Old links to sections of this page now live in the advanced guide.
+  (function(){var h=location.hash.slice(1); if(h && ['paths','pstory','strategy','shared'].indexOf(h)<0) location.replace('advanced.html#'+h);})();
+</script>
+<style>
+  :root{
+    --bg:#0f0d14; --bg2:#16141c; --bg3:#1e1b26; --bg4:#262231;
+    --line:#322d3d; --ink:#e8e6ee; --dim:#a29ead; --faint:#75707f;
+    --accent:#aa3bff; --accent2:#6fb4ff; --ok:#3ddc97; --warn:#ffb454; --danger:#ff5c7a;
+    --dev:#6fb4ff; --test:#ffb454; --prod:#3ddc97;
+    --sans:system-ui,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+  a{color:var(--accent2)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,13,20,.85);
+      backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--dim);text-decoration:none;font-size:14px;white-space:nowrap}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 20px;
+       font:600 15px var(--sans);text-decoration:none;border:1px solid var(--line);color:var(--ink);
+       background:var(--bg3);transition:transform .15s,border-color .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .btn.primary{background:linear-gradient(135deg,#aa3bff,#6f4bff);border-color:transparent;color:#fff;
+               box-shadow:0 8px 30px -8px rgba(170,59,255,.6)}
+  .btn.primary:hover{box-shadow:0 12px 36px -6px rgba(170,59,255,.8)}
+  nav .btn{padding:7px 14px;font-size:13px;color:#fff}
+  @media (max-width:760px){nav a:not(.btn){display:none}}
+
+  main{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+  section{padding:88px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h1{font-size:clamp(40px,7vw,78px);line-height:1.02;letter-spacing:-.045em;margin:0 0 22px}
+  h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px}
+  h3{font-size:18px;margin:0 0 6px}
+  .eyebrow{color:var(--accent);font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+  .lede{color:var(--dim);font-size:clamp(17px,2vw,20px);max-width:62ch;margin:0}
+  p{max-width:72ch}
+  .grad{background:linear-gradient(100deg,#c77dff 0%,#6fb4ff 45%,#3ddc97 90%);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* hero */
+  .hero{position:relative;padding:110px 0 90px;border-bottom:0}
+  .hero::before{content:"";position:absolute;inset:-120px -40vw auto;height:720px;z-index:-1;
+    background:radial-gradient(600px 340px at 20% 30%,rgba(170,59,255,.28),transparent 70%),
+               radial-gradient(520px 320px at 80% 20%,rgba(111,180,255,.18),transparent 70%),
+               radial-gradient(500px 300px at 60% 80%,rgba(61,220,151,.12),transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media (max-width:920px){.hero-grid{grid-template-columns:1fr}}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:44px}
+  .stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1}
+  .stat span{color:var(--dim);font-size:13px;display:block;max-width:18ch;line-height:1.35;margin-top:6px}
+
+  /* prompt-to-app terminal */
+  .term{background:#0b0910;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+        box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(170,59,255,.08)}
+  .term-top{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .term-top i{width:11px;height:11px;border-radius:50%;background:#3a3445}
+  .term-top i:nth-child(1){background:#ff5f57}.term-top i:nth-child(2){background:#febc2e}.term-top i:nth-child(3){background:#28c840}
+  .term-top span{margin-left:10px;font:12px var(--mono);color:var(--faint)}
+  .term-body{padding:18px 18px 22px;font:13.5px/1.75 var(--mono);min-height:330px;color:#d7d2e0}
+  .term-body .you{color:var(--accent)}
+  .term-body .ok{color:var(--ok)}
+  .term-body .dim{color:var(--faint)}
+  .caret{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .term-line{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+  .term-line.on{opacity:1;transform:none}
+  .ideas{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+  .ideas button{background:var(--bg3);border:1px solid var(--line);color:var(--dim);border-radius:999px;
+                padding:6px 12px;font:12.5px var(--sans);cursor:pointer}
+  .ideas button:hover,.ideas button.on{border-color:var(--accent);color:var(--ink)}
+
+  /* cards */
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+  .card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;
+        transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:#4a4258}
+  .card p{margin:0;color:var(--dim);font-size:15px}
+  .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+       background:rgba(170,59,255,.14);color:var(--accent);font-size:20px}
+  .ico.b{background:rgba(111,180,255,.14);color:var(--accent2)}
+  .ico.g{background:rgba(61,220,151,.14);color:var(--ok)}
+  .ico.o{background:rgba(255,180,84,.14);color:var(--warn)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+  /* connector wall */
+  .wall{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;padding:34px 0}
+  .row{display:flex;gap:10px;width:max-content;animation:scroll 60s linear infinite;margin:10px 0}
+  .row.r2{animation-direction:reverse;animation-duration:70s}
+  .row.r3{animation-duration:80s}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .chip{white-space:nowrap;border:1px solid var(--line);background:var(--bg3);border-radius:10px;padding:8px 14px;font-size:14px;color:var(--dim)}
+  .chip.hot{color:var(--ink);border-color:#4a4258}
+  .wall::before,.wall::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+  .wall::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+  .wall::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+  .shield{position:relative;z-index:3;margin:26px auto 0;max-width:760px;display:flex;gap:18px;align-items:center;
+          background:rgba(15,13,20,.85);border:1px solid var(--accent);border-radius:14px;padding:16px 20px}
+  .shield .ico{margin:0;flex:none}
+  .shield p{margin:0;color:var(--dim);font-size:14.5px}
+  .shield b{color:var(--ink)}
+
+  /* pitfalls flip */
+  .pit{cursor:pointer;min-height:210px}
+  .pit .before,.pit .after{transition:opacity .25s}
+  .pit .after{position:absolute;inset:24px;opacity:0}
+  .pit.flip .before{opacity:0}
+  .pit.flip .after{opacity:1}
+  .pit.flip{border-color:var(--ok)}
+  .tag{display:inline-block;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+       border-radius:6px;padding:3px 8px;margin-bottom:10px}
+  .tag.bad{background:rgba(255,92,122,.14);color:var(--danger)}
+  .tag.good{background:rgba(61,220,151,.14);color:var(--ok)}
+  .hint{font-size:12px;color:var(--faint);margin-top:14px}
+
+  /* svg */
+  .diagram{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .diagram svg{width:100%;height:auto;display:block}
+  .flow{stroke-dasharray:6 7;animation:dash 1.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-26}}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+  .tabs button{background:var(--bg2);border:1px solid var(--line);color:var(--dim);border-radius:10px;
+               padding:10px 18px;font:600 14px var(--sans);cursor:pointer}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pane{display:none}.pane.on{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;
+            background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+                    background:var(--bg4);color:var(--accent);font-weight:700;font-size:14px}
+  .steps code,p code,.card code{font:13px var(--mono);background:#0b0910;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#d7d2e0}
+
+  /* ask the agent */
+  .menu-demo .term-body{min-height:0}
+  .menu-demo .opt{display:block;padding-left:1.4em;text-indent:-1.4em}
+  .menu-demo .opt.pick{color:var(--ink)}
+  .menu-demo .opt.pick::before{content:"› ";color:var(--accent)}
+  .prompts{display:grid;gap:14px}
+  .oneprompt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--bg2);border:1px solid var(--accent);
+    border-radius:14px;padding:14px 18px;margin:0 0 22px}
+  .oneprompt .lbl{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .oneprompt .hint{color:var(--dim);font-size:13px}
+  .catalogs{margin:6px 0 0;font-size:.92rem;color:var(--dim);line-height:1.6}
+  .catalogs a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .pgroup h3{font-size:13px;color:var(--faint);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+  .pgroup .list{display:flex;flex-wrap:wrap;gap:8px}
+  .say{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;
+       font:14px var(--sans);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+  .say::before{content:"“";color:var(--accent)}
+  .say::after{content:"”";color:var(--accent)}
+  .say:hover{border-color:var(--accent)}
+  .say.copied{border-color:var(--ok);background:rgba(61,220,151,.1)}
+  .agents{margin-top:26px}
+  .agents .card h3{font-size:16px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+         background:var(--bg4);border:1px solid var(--ok);color:var(--ink);border-radius:10px;padding:10px 16px;
+         font-size:14px;transition:opacity .25s,transform .25s;z-index:50}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .final{text-align:center;padding:110px 0 70px;position:relative}
+  .final::before{content:"";position:absolute;inset:0 -30vw;z-index:-1;
+    background:radial-gradient(500px 260px at 50% 60%,rgba(170,59,255,.22),transparent 70%)}
+  .final h2{font-size:clamp(34px,5vw,58px)}
+  .final .cta{justify-content:center}
+  .final .lede{margin:0 auto}
+  footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;text-align:center;padding:28px 24px}
+  footer a{color:var(--dim)}
+
+  @media (max-width:760px){.storycard{grid-template-columns:1fr!important}}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- reference content (how it works, setup, ship, help) ---------- */
+  .muted{color:var(--dim)}
+  h3.sub{font-size:20px;margin:40px 0 10px}
+  h4{font-size:16px;margin:0 0 6px}
+  .card h4{margin:0 0 6px}
+  code{font-family:var(--mono)}
+  li code,td code,.callout code,.muted code,summary code,figcaption code,.lede code{font:13px var(--mono);background:#0b0910;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#d7d2e0;overflow-wrap:anywhere}
+  .code{position:relative;background:#0b0910;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+  .code pre{margin:0;padding:16px 60px 16px 16px;overflow-x:auto;font:13.5px/1.7 var(--mono);color:#d7d2e0}
+  .code .cm{color:var(--faint)} .code .ok{color:var(--ok)} .code .bad{color:var(--danger)} .code .kw{color:var(--accent)}
+  .copy{position:absolute;top:8px;right:8px;background:var(--bg3);border:1px solid var(--line);color:var(--dim);
+        border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer}
+  .copy:hover{color:var(--ink);border-color:var(--accent)}
+  .callout{border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 11px 11px 0;padding:16px 20px;margin:22px 0}
+  .callout.warn{border-left-color:var(--warn)} .callout.danger{border-left-color:var(--danger)} .callout.ok{border-left-color:var(--ok)}
+  .callout p{margin:0;color:var(--dim);font-size:15px}
+  .tw{overflow-x:auto;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--faint);font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase}
+  .fig{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+  .fig svg{width:100%;height:auto;display:block}
+  .fig figcaption{color:var(--faint);font-size:13px;margin-top:14px;text-align:center}
+  svg .lbl{font:600 12px var(--sans);fill:var(--ink)}
+  svg .lbl-sm{font:500 10.5px var(--sans);fill:var(--dim)}
+  svg .lbl-mono{font:11px var(--mono);fill:var(--dim)}
+  svg .lbl-tag{font:700 10px var(--sans);letter-spacing:.08em}
+  .stepper{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}
+  .stepper button{flex:1;min-width:130px;text-align:left;background:var(--bg2);border:1px solid var(--line);
+    border-left:3px solid var(--line);color:var(--dim);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit}
+  .stepper button.on{background:var(--bg3);color:var(--ink);border-left-color:var(--accent)}
+  .stepper .n{display:block;font:700 11px var(--sans);letter-spacing:.1em;color:var(--accent)}
+  .steppane{display:none}.steppane.on{display:block;animation:fade .25s ease}
+  details{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:0 18px;margin:10px 0}
+  details[open]{background:var(--bg3)}
+  summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:'+';color:var(--accent);font:700 17px var(--mono);width:14px;flex:none}
+  details[open]>summary::before{content:'−'}
+  details .body{padding:0 0 16px;color:var(--dim)}
+  details.manual{padding:0 22px;margin-top:26px;border-color:#4a4258}
+  details.manual>summary{font-size:17px}
+  .os-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;vertical-align:middle}
+  .os-toggle button{background:var(--bg2);color:var(--dim);border:0;padding:6px 14px;font:600 13px var(--sans);cursor:pointer}
+  .os-toggle button.on{background:var(--accent);color:#fff}
+  .win,.mac{display:none}
+  body[data-os="win"] .win{display:block}
+  body[data-os="mac"] .mac{display:block}
+  .chapter{display:inline-block;background:var(--bg3);border:1px solid var(--line);border-radius:999px;
+           padding:3px 10px;margin-right:8px;color:var(--dim);letter-spacing:.08em}
+  .next{margin-top:30px;color:var(--dim);font-size:15px}
+  .next a{font-weight:600}
+
+  /* ---------- whiteboard sketches ---------- */
+  .sk-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:30px 0 0}
+  .sk-card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);
+           border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);
+           transition:border-color .2s,transform .2s}
+  .sk-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .sk-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fbf8f1}
+  .sk-card .t{display:block;padding:11px 13px 14px}
+  .sk-card .n{display:block;font:700 10.5px var(--sans);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+  .sk-card b{display:block;font-size:14.5px;line-height:1.3;margin:4px 0 3px}
+  .sk-card .d{display:block;font-size:13px;color:var(--dim);line-height:1.45}
+  .sk-scale{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;margin:10px 0 0;
+            font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .sk-scale span{border-top:3px solid var(--line);padding-top:7px}
+  .sk-scale .s1{border-color:#5d5869} .sk-scale .s2{border-color:var(--accent2)}
+  .sk-scale .s3{border-color:var(--accent)} .sk-scale .s4{border-color:var(--ok)} .sk-scale .s5{border-color:var(--warn)}
+  .path .go{display:inline-block;margin-top:12px;font:600 14px var(--sans);text-decoration:none}
+  .vignette{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:24px 0}
+  .vignette video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#fbf8f1}
+  .vignette figcaption{color:var(--dim);font-size:14.5px;line-height:1.55;padding:12px 6px 4px;max-width:none}
+  .vignette figcaption .n{display:block;font:700 11px var(--sans);letter-spacing:.1em;color:var(--accent);
+                          text-transform:uppercase;margin-bottom:3px}
+  .vignette figcaption b{color:var(--ink)}
+  .vignette.solo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:center;padding:16px}
+  .vignette.solo figcaption{padding:4px 8px 4px 0;font-size:15.5px}
+  @media (max-width:900px){.vignette.solo{display:block;padding:14px}.vignette.solo figcaption{padding:12px 6px 4px;font-size:14.5px}}
+  .vignette .soon{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--warn);font-size:13.5px}
+  .vignette .back{display:inline-flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:600 13.5px var(--sans)}
+  .vignette .back a{text-decoration:none}
+  .vignette .back a:hover{text-decoration:underline}
+  .vpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin:20px 0}
+  .vpair .vignette{margin:0}
+  @media (max-width:900px){
+    .sk-strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .sk-scale{display:none}
+  }
+
+  .path{display:flex;flex-direction:column;padding:30px;gap:0}
+  .path:hover{transform:translateY(-4px)}
+  .path h2{font-size:clamp(26px,3vw,34px);margin:6px 0 8px}
+  .path .who{color:var(--dim);font-size:16px;margin:0 0 14px}
+  .path .ticks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;color:var(--dim);font-size:15px}
+  .path .ticks li{padding-left:24px;position:relative}
+  .path .ticks li::before{content:"✓";position:absolute;left:0;font-weight:700}
+  .path.grow{border-color:#2c5a45;background:linear-gradient(160deg,rgba(61,220,151,.10),var(--bg2) 55%)}
+  .path.grow .ticks li::before{color:var(--ok)}
+  .path.adv{border-color:#4a3566;background:linear-gradient(160deg,rgba(170,59,255,.12),var(--bg2) 55%)}
+  .path.adv .ticks li::before{color:#c77dff}
+  .path .inside{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .path .inside span{border:1px solid var(--line);background:var(--bg3);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--dim)}
+  .path .go{margin-top:auto;align-self:flex-start}
+  .path .tag{align-self:flex-start}
+  .shared{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+  .shared div{border-top:2px solid var(--line);padding-top:12px;color:var(--dim);font-size:14.5px}
+  .shared b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+  .learn{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--bg2);border:1px solid #2b4a6b;
+         border-radius:14px;padding:16px 20px;margin:22px 0 0}
+  .learn .ico{margin:0;flex:none;background:rgba(111,180,255,.14);color:var(--accent2)}
+  .learn p{margin:0;color:var(--dim);font-size:15px;flex:1;min-width:240px}
+  .learn b{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <a class="brand" href="index.html" style="color:var(--ink);text-decoration:none">Managed Apps <span>Template</span></a>
+  <a href="frontier-transformation-ai-built-for-work.html">AI Strategy</a>
+  <a href="story.html">The story</a>
+  <a href="grow.html">Grow your app</a>
+  <a href="advanced.html">Advanced guide</a>
+  <a href="https://learn.microsoft.com/microsoft-365/managed-apps/" target="_blank" rel="noopener">Microsoft Learn ↗</a>
+  <a class="btn primary" href="https://github.com/martycarreras-psnl/managed-apps-template/generate">Use this template</a>
+</div></nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-bottom:40px">
+  <p class="eyebrow">Microsoft Managed Apps · AI-built · enterprise-ready</p>
+  <h1 style="max-width:15ch">Your app, <span class="grad">ready for the people who need it.</span></h1>
+  <p class="lede">Describe the app you wish existed, and an AI agent builds it: real code on real enterprise data, governed
+    by your organization from the first build. This template takes it the rest of the way, to a dev, test and prod
+    pipeline your agent sets up for you. Pick the path that fits your app.</p>
+</section>
+
+<!-- ============ PATHS ============ -->
+<section id="paths" style="padding:24px 0 64px;border-bottom:0">
+  <div class="grid g2">
+    <a class="card path grow" href="grow.html" style="text-decoration:none;color:inherit">
+      <span class="tag good">Start here · most apps</span>
+      <h2>Grow your app</h2>
+      <p class="who">You built an app, maybe with the App skill in Copilot Cowork, and now more people depend on it.</p>
+      <ul class="ticks">
+        <li>It runs in your personal developer environment today</li>
+        <li>It uses SharePoint, Outlook, Teams, SQL or other connectors, or no data at all</li>
+        <li>You want a dev, a test and a prod version, without the Power Platform plumbing</li>
+      </ul>
+      <div class="inside"><span>3 sketches · ~3 min</span><span>4 things to set up</span><span>one prompt</span></div>
+      <span class="btn primary go">Grow your app →</span>
+    </a>
+    <a class="card path adv" href="advanced.html" style="text-decoration:none;color:inherit">
+      <span class="tag" style="background:rgba(170,59,255,.16);color:#c77dff">Advanced · Power Platform ALM</span>
+      <h2>Keep everything in step</h2>
+      <p class="who">You come from Power Platform, or your app is part of a bigger solution.</p>
+      <ul class="ticks">
+        <li>It uses Dataverse tables, Copilot Studio agents or workflows</li>
+        <li>Those components travel in a solution that has to move with the app</li>
+        <li>You want classic solution ALM and Managed Apps aligned in one pipeline</li>
+      </ul>
+      <div class="inside"><span>6 sketches · ~6 min</span><span>solutions in sync</span><span>full reference</span></div>
+      <span class="btn go">Open the advanced guide →</span>
+    </a>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:15px">Not sure? Start with <a href="grow.html">Grow your app</a>. If you add
+    Dataverse later, you can switch on the solution track without starting over.</p>
+  <div class="learn">
+    <div class="ico">📘</div>
+    <p><b>Official Microsoft documentation.</b> What Copilot Managed Runtime is, the ways to create an app, and where
+      to find and run your apps.</p>
+    <a class="btn" href="https://learn.microsoft.com/microsoft-365/managed-apps/" target="_blank" rel="noopener">Read it on Microsoft Learn ↗</a>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section id="pstory" class="reveal" style="padding:56px 0">
+  <a href="story.html" class="card storycard" style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;text-decoration:none;color:inherit;padding:30px;
+     background:linear-gradient(120deg,rgba(170,59,255,.16),rgba(111,180,255,.08) 60%,var(--bg2));border-color:#4a3566">
+    <div style="font-size:54px">👩🏽‍🔧</div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:8px">New to Managed Apps? Coming from Power Platform?</p>
+      <h2 style="font-size:clamp(24px,3vw,34px);margin:0 0 8px">Start with the story of <span class="grad">one workaround.</span></h2>
+      <p class="lede" style="font-size:16.5px">A 5-minute click-through: an innovative colleague, a spreadsheet, an AI-made dashboard full of exported data,
+        and what changes when the same idea is built inside the guardrails. It includes a Power Platform track.</p>
+    </div>
+    <span class="btn primary" style="white-space:nowrap">Play the story ▸</span>
+  </a>
+
+  <div id="strategy" class="card storycard" style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:30px;margin-top:18px;
+     background:linear-gradient(120deg,rgba(111,180,255,.16),rgba(61,220,151,.08) 60%,var(--bg2));border-color:#2b4a6b">
+    <div style="font-size:54px">🧭</div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:8px;color:var(--accent2)">Frontier Transformation · AI Built for Work</p>
+      <h2 style="font-size:clamp(24px,3vw,34px);margin:0 0 8px">See the full <span class="grad">Microsoft AI Strategy Canvas.</span></h2>
+      <p class="lede" style="font-size:16.5px">A two-part spatial whiteboard Strategy Video series and 14-slide executive presentation exploring how Assist (with WorkIQ),
+        Delegate (Cowork), Build (Copilot Code &amp; Copilot Studio governed by Power Platform Managed Environment controls),
+        and Autopilots in the GAL come together—plus the &ldquo;One More Thing&rdquo; companion video bridging into GitHub Copilot App &amp; CLI, Microsoft Foundry, and Enterprise ALM.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn primary" href="frontier-transformation-ai-built-for-work.html">Open Strategy Page &amp; Videos ▸</a>
+        <a class="btn" href="microsoft-ai-strategy-full-canvas-hifi.png" download="microsoft-ai-strategy-full-canvas-hifi.png">⬇ Ultra-HD Full Canvas (9600×6720 .png)</a>
+        <a class="btn" href="microsoft-ai-strategy-full-canvas.svg" download="microsoft-ai-strategy-full-canvas.svg">⬇ Vector Full Canvas (.svg)</a>
+        <a class="btn" href="microsoft-ai-strategy-canvas.mp4" download="microsoft-ai-strategy-canvas.mp4">⬇ Part 1: Strategy Video (.mp4)</a>
+        <a class="btn" href="microsoft-ai-strategy-pro-dev-continuum.mp4" download="microsoft-ai-strategy-pro-dev-continuum.mp4">⬇ Part 2: Pro-Dev &amp; Foundry (.mp4)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHARED ============ -->
+<section id="shared" class="reveal" style="padding:56px 0">
+  <p class="eyebrow">Either way, you get</p>
+  <div class="shared">
+    <div><b>One template</b>A GitHub repo with dev, test and prod branches and the guardrails built in.</div>
+    <div><b>One prompt</b><em>"Read AGENTS.md, then set up this project for me."</em> Your agent does the rest.</div>
+    <div><b>Plain-language actions</b>Deploy, share, roll back or hotfix by asking your agent.</div>
+    <div><b>Central governance</b>Every app follows its environment&#39;s rules, managed in the Microsoft 365 admin center.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Managed Apps Template · built with <code>@microsoft/managed-apps-cli</code> ·
+  <a href="https://learn.microsoft.com/microsoft-365/managed-apps/" target="_blank" rel="noopener">Official docs on Microsoft Learn</a> ·
+  <a href="https://github.com/martycarreras-psnl/managed-apps-template#readme">README</a> ·
+  <a href="https://github.com/martycarreras-psnl/managed-apps-template/blob/main/docs/ALM.md">ALM model</a> ·
+  <a href="https://github.com/martycarreras-psnl/managed-apps-template/blob/main/docs/TEMPLATE.md">Template &amp; upgrades</a>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

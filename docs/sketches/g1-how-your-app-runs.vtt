@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.739
+You've built your first Managed App,
+
+00:00:02.749 --> 00:00:06.570
+maybe just by describing it to the App skill in Copilot Cowork.
+
+00:00:07.000 --> 00:00:08.650
+Here's what happened behind the scenes.
+
+00:00:09.613 --> 00:00:18.935
+Wherever you build, whether in Cowork, Copilot Studio, Copilot Code, VS Code, the GitHub Copilot app, or tools like Claude and Lovable,
+
+00:00:18.945 --> 00:00:26.203
+the source lands in a Git repository Microsoft manages, and the app runs on the Copilot Managed Runtime.
+
+00:00:27.266 --> 00:00:29.636
+Your app was also pinned to an environment.
+
+00:00:30.386 --> 00:00:33.576
+Built in Cowork, that's your personal developer environment.
+
+00:00:34.530 --> 00:00:36.960
+And that environment does a lot of work for you:
+
+00:00:37.350 --> 00:00:41.100
+security controls, governance policies, monitoring and inventory.
+
+00:00:41.890 --> 00:00:44.560
+Every app gets all of it, from the very first one.
+
+00:00:45.314 --> 00:00:47.344
+Each environment belongs to a group.
+
+00:00:47.994 --> 00:00:52.320
+Admins define the rules once, for the whole group, and every environment in it,
+
+00:00:52.330 --> 00:00:55.404
+and every app pinned there, follows them automatically.
+
+00:00:56.461 --> 00:00:59.540
+That's a big difference from other vibe-coding and low-code tools,
+
+00:00:59.550 --> 00:01:02.191
+where governance is scattered across separate admin consoles.
+
+00:01:02.201 --> 00:01:07.370
+Here, it's managed centrally in the Microsoft 365 admin center,
+
+00:01:07.380 --> 00:01:12.231
+with advanced controls in the Power Platform admin center.
